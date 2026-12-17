@@ -1,43 +1,25 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Swaying Title</title>
-  <style>
-    body {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-      background-color: #1e1e2e;
-      font-family: sans-serif;
-    }
+const title = document.createElement('h1');
+title.textContent = 'Memore!';
 
-    #sway-title {
-      color: #cdd6f4;
-      font-size: 3rem;
-      transform-origin: center top;
-    }
-  </style>
-</head>
-<body>
+document.body.style.display = 'flex';
+document.body.style.justifyContent = 'center';
+document.body.style.alignItems = 'center';
+document.body.style.height = '100vh';
+document.body.style.margin = '0';
+document.body.style.backgroundColor = '#1e1e2e';
+document.body.style.fontFamily = 'sans-serif';
 
-  <h1 id="sway-title">Welcome to My Site!</h1>
+title.style.color = '#cdd6f4';
+title.style.fontSize = '3rem';
+title.style.transformOrigin = 'center top';
 
-  <script>
-    const title = document.getElementById('sway-title');
-    const maxAngle = 10;
-    const speed = 0.003;
+document.body.appendChild(title);
 
-    function animateSway(time) {
-      const angle = Math.sin(time * speed) * maxAngle;
-      title.style.transform = `rotate(${angle}deg)`;
-      requestAnimationFrame(animateSway);
-    }
+const maxAngle = 10;
+const speed = 0.004;
 
-    requestAnimationFrame(animateSway);
-  </script>
-
-</body>
-</html>
+function animateSway(time) {
+  const angle = Math.sin(time * speed) * maxAngle;
+  title.style.transform = `rotate(${angle}deg)`;
+  requestAnimationFrame(animateSway);
+}
